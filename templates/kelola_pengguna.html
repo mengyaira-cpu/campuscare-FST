@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}Kelola Pengguna - CampusCare{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">PENGELOLAAN SISTEM</p>
+    <h1>Kelola Pengguna</h1>
+    <p class="muted">Buat akun Admin dan atur status akun pengguna.</p>
+</div>
+
+<section class="panel">
+    <h2>Tambah Admin Baru</h2>
+
+    <form method="POST" class="admin-form">
+        <div>
+            <label>Nama Admin</label>
+            <input type="text" name="nama" placeholder="Nama lengkap" required>
+        </div>
+
+        <div>
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Username admin" required>
+        </div>
+
+        <div>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Minimal 8 karakter" minlength="8" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            + Buat Akun Admin
+        </button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Daftar Pengguna</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Status Akun</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in pengguna %}
+                <tr>
+                    <td>{{ user.nama }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>
+                        <span class="role-label">{{ user.role|upper }}</span>
+                    </td>
+                    <td>
+                        {% if user.aktif == 1 %}
+                            <span class="status status-selesai">Aktif</span>
+                        {% else %}
+                            <span class="status status-ditolak">Nonaktif</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.tanggal_daftar }}</td>
+                    <td>
+                        {% if user.role != 'superadmin' %}
+                        <form method="POST" action="{{ url_for('toggle_pengguna', user_id=user.id) }}">
+                            {% if user.aktif == 1 %}
+                                <button class="btn btn-danger btn-small" type="submit">Nonaktifkan</button>
+                            {% else %}
+                                <button class="btn btn-primary btn-small" type="submit">Aktifkan</button>
+                            {% endif %}
+                        </form>
+                        {% else %}
+                            <span class="muted">Akun utama</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

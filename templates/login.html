@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login - CampusCare{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">C</div>
+        <h1>Selamat Datang!</h1>
+        <p class="muted">Masuk ke akun CampusCare untuk melanjutkan.</p>
+
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Masukkan username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password" required>
+
+            <button type="submit" class="btn btn-primary full">
+                Login
+            </button>
+        </form>
+
+        <p class="auth-bottom">
+            Belum punya akun?
+            <a href="{{ url_for('register') }}">Daftar sekarang</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

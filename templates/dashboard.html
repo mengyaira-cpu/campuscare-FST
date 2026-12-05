@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CampusCare{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <p class="eyebrow">CAMPUSCARE DASHBOARD</p>
+        <h1>Halo, {{ session.get('nama') }}!</h1>
+
+        {% if session.get('role') == 'superadmin' %}
+            <p class="muted">Selamat datang di pusat pengelolaan CampusCare.</p>
+        {% elif session.get('role') == 'admin' %}
+            <p class="muted">Kelola dan tindak lanjuti laporan fasilitas kampus.</p>
+        {% else %}
+            <p class="muted">Pantau laporan fasilitas kampus yang sudah kamu kirim.</p>
+        {% endif %}
+    </div>
+
+    <span class="role-label">
+        {{ session.get('role')|upper }}
+    </span>
+</div>
+
+{% if session.get('role') == 'mahasiswa' %}
+<div class="action-area">
+    <a href="{{ url_for('tambah_laporan') }}" class="btn btn-primary">
+        + Buat Laporan Baru
+    </a>
+</div>
+{% endif %}
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span>Total Laporan</span>
+        <strong>{{ total }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Menunggu</span>
+        <strong>{{ menunggu }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Diverifikasi</span>
+        <strong>{{ diverifikasi }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Diproses</span>
+        <strong>{{ diproses }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Selesai</span>
+        <strong>{{ selesai }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Ditolak</span>
+        <strong>{{ ditolak }}</strong>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>
+                {% if session.get('role') == 'mahasiswa' %}
+                    Laporan Saya
+                {% else %}
+                    Daftar Laporan Masuk
+                {% endif %}
+            </h2>
+            <p class="muted">Daftar laporan terbaru di CampusCare.</p>
+        </div>
+    </div>
+
+    {% if laporan %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Judul Laporan</th>
+                    {% if session.get('role') != 'mahasiswa' %}
+                        <th>Pelapor</th>
+                    {% endif %}
+                    <th>Kategori</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in laporan %}
+                <tr>
+                    <td>#{{ item.id }}</td>
+                    <td>{{ item.judul }}</td>
+
+                    {% if session.get('role') != 'mahasiswa' %}
+                        <td>{{ item.nama_pelapor }}</td>
+                    {% endif %}
+
+                    <td>{{ item.nama_kategori }}</td>
+
+                    <td>
+                        <span class="status status-{{ item.status|lower }}">
+                            {{ item.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a class="table-link" href="{{ url_for('detail_laporan', laporan_id=item.id) }}">
+                            Lihat Detail
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Belum ada laporan</h3>
+            <p class="muted">Laporan yang masuk akan ditampilkan di sini.</p>
+        </div>
+    {% endif %}
+</section>
+
+{% if session.get('role') == 'superadmin' %}
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Riwayat Aktivitas</h2>
+            <p class="muted">Aktivitas terbaru seluruh pengguna.</p>
+        </div>
+    </div>
+
+    {% if aktivitas %}
+        <div class="activity-list">
+            {% for item in aktivitas %}
+            <div class="activity-item">
+                <div>
+                    <strong>{{ item.nama_pengguna or 'Pengguna' }}</strong>
+                    <p>{{ item.keterangan }}</p>
+                </div>
+                <small>{{ item.waktu }}</small>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Belum ada aktivitas tercatat.</p>
+    {% endif %}
+</section>
+{% endif %}
+
+{% endblock %}

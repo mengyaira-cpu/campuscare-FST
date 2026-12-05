@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Kelola Kategori - CampusCare{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">PENGELOLAAN SISTEM</p>
+    <h1>Kelola Kategori Fasilitas</h1>
+    <p class="muted">Atur kategori yang tersedia pada formulir laporan mahasiswa.</p>
+</div>
+
+<section class="panel">
+    <h2>Tambah Kategori</h2>
+
+    <form method="POST" class="inline-form">
+        <input type="text" name="nama" placeholder="Nama kategori baru" required>
+        <button type="submit" class="btn btn-primary">Tambah</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Daftar Kategori</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Kategori</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in kategori %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.nama }}</td>
+                    <td>
+                        {% if item.aktif == 1 %}
+                            <span class="status status-selesai">Aktif</span>
+                        {% else %}
+                            <span class="status status-ditolak">Nonaktif</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('toggle_kategori', kategori_id=item.id) }}">
+                            {% if item.aktif == 1 %}
+                                <button type="submit" class="btn btn-danger btn-small">Nonaktifkan</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-primary btn-small">Aktifkan</button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

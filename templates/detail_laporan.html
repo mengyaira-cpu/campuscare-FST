@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detail Laporan - CampusCare{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">DETAIL LAPORAN #{{ laporan.id }}</p>
+    <h1>{{ laporan.judul }}</h1>
+    <p class="muted">Dibuat pada {{ laporan.tanggal_dibuat }}</p>
+</div>
+
+<div class="detail-grid">
+    <section class="panel">
+        <h2>Informasi Laporan</h2>
+
+        <div class="detail-row">
+            <span>Nama Pelapor</span>
+            <strong>{{ laporan.nama_pelapor }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Kategori</span>
+            <strong>{{ laporan.nama_kategori }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Lokasi</span>
+            <strong>{{ laporan.lokasi }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Status</span>
+            <strong>
+                <span class="status status-{{ laporan.status|lower }}">
+                    {{ laporan.status }}
+                </span>
+            </strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Terakhir Diperbarui</span>
+            <strong>{{ laporan.tanggal_update }}</strong>
+        </div>
+
+        <hr>
+
+        <h3>Deskripsi</h3>
+        <p class="description-text">{{ laporan.deskripsi }}</p>
+
+        <h3>Catatan Admin</h3>
+        <p class="description-text">
+            {{ laporan.catatan_admin or 'Belum ada catatan penanganan.' }}
+        </p>
+    </section>
+
+    {% if session.get('role') in ['admin', 'superadmin'] %}
+    <section class="panel">
+        <h2>Kelola Laporan</h2>
+        <p class="muted">Perbarui status dan berikan catatan penanganan.</p>
+
+        <form method="POST" action="{{ url_for('update_laporan', laporan_id=laporan.id) }}">
+            <label>Status Laporan</label>
+            <select name="status" required>
+                {% for status in ['Menunggu', 'Diverifikasi', 'Diproses', 'Selesai', 'Ditolak'] %}
+                    <option value="{{ status }}" {% if laporan.status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Catatan Penanganan</label>
+            <textarea name="catatan" rows="5" placeholder="Tambahkan catatan untuk laporan ini...">{{ laporan.catatan_admin }}</textarea>
+
+            <button type="submit" class="btn btn-primary full">
+                Simpan Perubahan
+            </button>
+        </form>
+    </section>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-light back-button">
+    ← Kembali ke Dashboard
+</a>
+{% endblock %}

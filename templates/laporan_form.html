@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block title %}Buat Laporan - CampusCare{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">PELAPORAN FASILITAS</p>
+    <h1>Buat Laporan Baru</h1>
+    <p class="muted">Isi informasi fasilitas yang ingin kamu laporkan.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <label>Judul Laporan</label>
+        <input type="text" name="judul" placeholder="Contoh: AC ruang kelas tidak berfungsi" required>
+
+        <label>Kategori Fasilitas</label>
+        <select name="kategori_id" required>
+            <option value="">Pilih kategori</option>
+            {% for item in kategori %}
+                <option value="{{ item.id }}">{{ item.nama }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Lokasi</label>
+        <input type="text" name="lokasi" placeholder="Contoh: Lantai 2, ruang kelas" required>
+
+        <label>Deskripsi Laporan</label>
+        <textarea name="deskripsi" rows="5" placeholder="Jelaskan kondisi fasilitas yang ingin dilaporkan..." required></textarea>
+
+        <div class="form-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-light">Batal</a>
+            <button type="submit" class="btn btn-primary">Kirim Laporan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
